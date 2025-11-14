@@ -3,6 +3,7 @@ package ie.atu.lab5;
 import jakarta.persistence.*;
 import lombok.*;
 
+
 @Entity
 @Table(name = "persons")
 @Getter
@@ -20,4 +21,19 @@ public class Person
     private String employeeId;
     private String position;
     private String department;
+
+    //Unidirectional one to one; FK lives on persons.address_id
+    @OneToOne(cascade = CascadeType.ALL, optional = true)
+    @JoinColumn(name = "address_id", foreignKey = @ForeignKey(name = "fk_person_address"))
+    private Address address;
+
+    public Person(String name, String email, String employeeId, String position, String department)
+    {
+        this.name = name;
+        this.email = email;
+        this.employeeId = employeeId;
+        this.position = position;
+        this.department = department;
+        this.address = address;
+    }
 }
